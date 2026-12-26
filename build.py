@@ -5,6 +5,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 EMAIL, PHONE, PHONE_TEL = "keith@myafrica.io", "+44 7780 553334", "+447780553334"
 LINKEDIN = "https://www.linkedin.com/in/keith-h-388441a/"
 BASED = "Oxford, UK · Kampala, Uganda"
+PREVIEW = os.environ.get("PREVIEW") == "1"
+SUG = ' <span class="sug">Suggested</span>' if PREVIEW else ""
 AFRICA = open(os.path.join(HERE, "africa.d")).read().strip()
 
 
@@ -51,6 +53,7 @@ hero = f'''<header class="hero" id="top"><div class="wrap">
 <p class="lede">Senior gaming leadership on demand. We get operators, lotteries and suppliers licensed, launched and growing across Africa, with an experienced C-level executive in the chair for as many days as you need.</p>
 <div class="verts">SPORTSBOOK · CASINO · LOTTERIES · POKER · VIRTUALS · PAYMENTS · AFFILIATES</div>
 <div class="ctas"><a class="btn" href="#contact">Book a free Africa Readiness Call</a><a class="btn ghost" href="#services">See what we do</a></div>
+<a class="who" href="#about"><img src="img/keith.jpg" alt="Keith Hathaway" width="64" height="64"><span><b>Work directly with Keith Hathaway</b><small>Founder &amp; CEO · 20+ years in gaming · Kampala and Oxford</small></span></a>
 <div class="hstats">{"".join(f'<div><div class="n">{a}</div><div class="l">{b}</div></div>' for a, b in hero_stats)}</div>
 <div class="bar">{"<i></i>"*12}</div>
 </div></header>'''
@@ -125,14 +128,29 @@ product = section("product", '<span class="pill-ix">4</span>Pillar four', "Produ
 <div class="box"><h4>On air, not just online</h4><p>A live television production credit and national TV jackpot shows in four countries. In Africa, a draw players can watch is still the fastest way to earn their trust.</p></div></div></div>
 <h3 class="sub" style="margin-top:56px">Track record</h3>{track([("National Lottery, Ghana", "Planned the online National Lottery launch with a weekly 30-minute live TV show, then ran the launch for the contract holder."), ("Moja Group", "National TV jackpot shows in Tanzania, Uganda, Ghana and Kenya, built with local media and production partners."), ("Oxygen8 &amp; MyAfrica", "A player rewards programme from concept to launch, and platform and payment integrations led for clients.")])}''')
 
+# ------------------------------------------------------------------ recruitment & B2B
+rec = [("Executive search", "CEO, COO, MD, country manager and other senior hires, found through twenty years of gaming contacts across Africa and Europe", "20% of first-year salary"),
+       ("Specialist hires", "Heads of marketing, CRM, trading, payments and compliance", "15% of first-year salary" + SUG),
+       ("Launch team build", "A full in-country team for a new market, up to 10 roles, hired and onboarded", "from $20,000" + SUG),
+       ("Seat, then hire", "Keith in the seat as fractional leader while we recruit your permanent hire, then a clean handover", "retainer + 15% on hire" + SUG)]
+b2b = [("Africa readiness review", "Is your product ready for African operators? Payments, mobile money, USSD and feature phones, low-bandwidth, local languages, certification and pricing", "$6,000" + SUG),
+       ("Operator introductions", "A target list and warm introductions to operators and lotteries across East, West, Central and Southern Africa, over three months", "from $12,000 + success fee" + SUG),
+       ("Integration management", "Your platform, games, data or payments product integrated with an African operator, run to plan through to go-live", "from $15,000 per integration" + SUG),
+       ("Certification and local compliance", "Supplier licences and testing requirements, market by market", "from $7,500 per market" + SUG)]
+def offer(rows):
+    return '<div class="offers">' + "".join(f'<div class="offer"><h4>{a}</h4><div class="op">{c}</div><p>{b}</p></div>' for a, b, c in rows) + "</div>"
+recruitment = section("recruitment", "Recruitment &amp; B2B integration", "The right people, and the right partners",
+    "Keith can come in as a fractional leader, but some businesses need a permanent team, and some have a product that needs a way into Africa. We do both.",
+    f'''<div class="cols c2" style="gap:44px">
+<div><h3 class="sub" style="margin-top:0">Recruitment</h3><p class="intro">Senior and specialist gaming hires for operators, lotteries and suppliers in Africa, from a single country manager to a full launch team.</p>{offer(rec)}</div>
+<div><h3 class="sub" style="margin-top:0">B2B integration</h3><p class="intro">Got a B2B product ready for Africa: a platform, games, data, payments or a tipping and content product? We get it in front of the right operators and integrated.</p>{offer(b2b)}</div></div>''')
+
 # ------------------------------------------------------------------ specialist
 items = [("Commercial due diligence", "For investors and acquirers: licence validity, market position, team, tax exposure and red flags."),
          ("Exit readiness &amp; M&amp;A", "Preparing an operator for sale, finding buyers, and the first 100 days after a deal, drawing on client acquisitions and exits successfully completed."),
-         ("Executive recruitment", "Country managers, GMs and heads of marketing or compliance, plus full in-country launch teams."),
          ("Board &amp; advisory seats", "Non-executive director and advisory board roles for operators, suppliers and start-ups."),
          ("Founder &amp; start-up support", "For founders launching a betting, tipping or payments venture: proposition, brand, launch plan and investor pack."),
          ("Affiliate sites &amp; domains", "Affiliate site builds, plus a portfolio of 33 gaming domains available for development partnerships or sale."),
-         ("Supplier market access", "Introductions to African operators and channel partnerships for B2B suppliers."),
          ("Responsible gambling &amp; compliance", "AML, KYC and player-protection frameworks for new regulations, with specialist partners."),
          ("Training &amp; workshops", "Operating in Africa for European teams, affiliate academies and leadership workshops."),
          ("Market intelligence", "Regulatory briefings and bespoke reports on African gaming markets.")]
@@ -146,7 +164,7 @@ ret = [("Advisor", "2 days a month", "$3,500 / mo"), ("Fractional Core", "4 days
 proj = [("Market-entry assessment, one country", "$7,500"), ("Licence application management*", "$15,000"),
         ("Operational health check", "$9,000"), ("Strategy sprint", "$15,000"), ("Acquisition audit", "$6,000"),
         ("Affiliate programme build", "$15,000"), ("Lottery or product launch plan", "$12,000"),
-        ("Commercial due diligence", "$10,000"), ("Executive search", "20% of salary")]
+        ("Commercial due diligence", "$10,000")]
 pk = [("Africa Entry Pack", "Market assessment, licence application and three months of launch leadership.", "from $55,000"),
       ("Seat on Demand", "A fractional CEO, COO, MD or CMO in your business, four or eight days a month.", "from $6,500<small> / mo</small>"),
       ("Acquisition Engine", "Acquisition audit, affiliate programme build and three months of fractional leadership.", "from $38,000"),
@@ -160,6 +178,9 @@ fees = section("fees", "Engagement models &amp; fees", "Three ways to work with 
 <div class="cols c2" style="gap:56px;margin-top:56px">
 <div><h3 class="sub" style="margin-top:0">Retainers</h3><table class="pt"><tr><th>PACKAGE</th><th>TIME</th><th class="r">FROM (USD)</th></tr>{"".join(f'<tr><td>{a}</td><td>{b}</td><td class="r">{c}</td></tr>' for a, b, c in ret)}</table></div>
 <div><h3 class="sub" style="margin-top:0">Selected projects</h3><table class="pt"><tr><th>PROJECT</th><th class="r">FROM (USD)</th></tr>{"".join(f'<tr><td>{a}</td><td class="r">{b}</td></tr>' for a, b in proj)}</table></div></div>
+<div class="cols c2" style="gap:56px;margin-top:56px">
+<div><h3 class="sub" style="margin-top:0">Recruitment</h3><table class="pt"><tr><th>SERVICE</th><th class="r">FROM (USD)</th></tr>{"".join(f'<tr><td>{a}</td><td class="r">{c}</td></tr>' for a, b, c in rec)}</table></div>
+<div><h3 class="sub" style="margin-top:0">B2B integration</h3><table class="pt"><tr><th>SERVICE</th><th class="r">FROM (USD)</th></tr>{"".join(f'<tr><td>{a}</td><td class="r">{c}</td></tr>' for a, b, c in b2b)}</table></div></div>
 <h3 class="sub" style="margin-top:56px">Packages</h3>
 <div class="cols c4" style="gap:18px">{"".join(f'<div class="pkg"><h4>{a}</h4><p>{b}</p><div class="pr">{c}</div></div>' for a, b, c in pk)}</div>
 <p class="small" style="margin-top:18px">Fees exclude VAT, travel, government licence fees and local legal fees. *Per jurisdiction, plus a success fee on licence award.</p>
@@ -182,7 +203,8 @@ brands = ["Moja Group", "Oxygen8", "BetYetu", "Tivoli", "Redbet", "BoyleSports",
           "FairPlayBets", "VIP Stakes", "Europe Entertainment", "Seanie Mac"]
 experience = section("about", "Keith Hathaway · Founder &amp; CEO", "Twenty years in gaming, from affiliate desks to the boardroom",
     "Keith has worked across every major vertical: sports betting, casino, lotteries, poker, virtual games and payments. His career has followed African gaming's move from retail shops to mobile-first online platforms.",
-    f'''<table class="tl">{"".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in rows)}</table>
+    f'''<div class="bio"><img src="img/keith.jpg" alt="Keith Hathaway" width="300" height="300"><div><p>Every MyAfrica engagement is led by Keith himself, not handed to a junior team. He has lived and worked in Africa since 2017, based between Kampala and Oxford, and before that built his career in the UK, Denmark and Malta.</p><p>He founded MyAfrica in 2019 (as African Gambling Elite) and in 2026 launched his own sports and racing tipping platform, BetMeisters.</p><p><a href="{LINKEDIN}" target="_blank" rel="noopener">Keith on LinkedIn →</a></p></div></div>
+<table class="tl">{"".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in rows)}</table>
 <div class="cols c2" style="margin-top:48px;gap:44px">
 <div><h3 class="sub" style="margin-top:0">Consulting roles</h3>{roles}</div>
 <div><h3 class="sub" style="margin-top:0">Brands worked with</h3><div class="tags">{"".join(f'<span class="tag">{b}</span>' for b in brands)}</div>
@@ -190,7 +212,7 @@ experience = section("about", "Keith Hathaway · Founder &amp; CEO", "Twenty yea
 
 # ------------------------------------------------------------------ contact
 contact = f'''<section class="contact" id="contact"><div class="wrap">
-<div class="kicker">Get in touch</div>
+<div class="kicker">Talk to Keith</div>
 <h2>Start with a free<br><span>Africa Readiness Call</span></h2>
 <p class="lede">45 minutes on your markets, licence routes, timeline and budget. No obligation. Tell us the problem, and we'll tell you honestly whether we're the right people to solve it, and if not, who is.</p>
 <div class="cards">
@@ -204,7 +226,7 @@ contact = f'''<section class="contact" id="contact"><div class="wrap">
 
 nav = '''<nav class="nav"><div class="wrap">
 <a class="logo" href="#top"><img src="img/logo.svg" alt="MyAfrica" width="158" height="40"></a>
-<ul><li><a href="#services">Services</a></li><li><a href="#licensing">Licensing</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#marketing">Marketing</a></li><li><a href="#product">Product</a></li><li><a href="#fees">Fees</a></li><li><a href="#about">About</a></li></ul>
+<ul><li><a href="#services">Services</a></li><li><a href="#licensing">Licensing</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#marketing">Marketing</a></li><li><a href="#product">Product</a></li><li><a href="#recruitment">Recruitment</a></li><li><a href="#fees">Fees</a></li><li><a href="#about">About</a></li></ul>
 <a class="btn" href="#contact">Contact</a>
 </div></nav>'''
 
@@ -241,6 +263,7 @@ html = f'''<!DOCTYPE html>
 {leadership}
 {marketing}
 {product}
+{recruitment}
 {specialist}
 {fees}
 {experience}

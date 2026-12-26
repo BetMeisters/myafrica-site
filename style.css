@@ -151,3 +151,27 @@ footer b{color:#fff}
 footer .fl{display:flex;align-items:center;gap:12px}
 footer .fl img{height:28px;width:auto}
 footer .wrap{align-items:center}
+
+/* Keith */
+.who{display:inline-flex;align-items:center;gap:14px;margin-top:34px;text-decoration:none;color:#fff}
+.who img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.who b{display:block;font-size:16.5px}
+.who small{display:block;font-size:14px;color:#C4CBD8}
+.who:hover b{color:var(--gold-l)}
+.bio{display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:center;margin-bottom:44px}
+.bio img{width:240px;height:240px;border-radius:8px;object-fit:cover}
+.bio p{font-size:17px;color:var(--navy2);max-width:640px}
+.bio p+p{margin-top:12px}
+.bio a{font-weight:600;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--gold)}
+@media(max-width:620px){.bio{grid-template-columns:1fr}.bio img{width:160px;height:160px}}
+.intro{font-size:16px;color:var(--navy2);margin-bottom:14px}
+.svc.pr3 td:nth-child(2){color:var(--navy2)}
+.svc.pr3 td:nth-child(3){font-family:"Brico";font-weight:800;text-align:right;white-space:nowrap;padding-left:16px;width:1%}
+@media(max-width:900px){.svc.pr3 td:nth-child(3){white-space:normal}}
+@media(max-width:620px){.svc.pr3 td:nth-child(3){text-align:left;padding:0 0 12px;border-bottom:1px solid var(--line)}.svc.pr3 td:nth-child(2){border-bottom:0;padding-bottom:4px}}
+.sug{display:inline-block;font-family:"Mono";font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:#FFE7A3;color:#7A5A00;padding:2px 6px;border-radius:3px;vertical-align:2px;margin-left:6px}
+.offer{border-top:1px solid var(--line);padding:16px 0}
+.offer:first-child{border-top:2px solid var(--navy)}
+.offer h4{font-size:18px;font-weight:800}
+.offer .op{font-family:"Brico";font-weight:800;font-size:17px;color:var(--gold);margin:4px 0 6px}
+.offer p{font-size:15.5px;color:var(--navy2)}
