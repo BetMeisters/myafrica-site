@@ -203,12 +203,12 @@ contact = f'''<section class="contact" id="contact"><div class="wrap">
 </div></section>'''
 
 nav = '''<nav class="nav"><div class="wrap">
-<a class="logo" href="#top">My<b>Africa</b><i></i></a>
+<a class="logo" href="#top"><img src="img/logo.svg" alt="MyAfrica" width="158" height="40"></a>
 <ul><li><a href="#services">Services</a></li><li><a href="#licensing">Licensing</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#marketing">Marketing</a></li><li><a href="#product">Product</a></li><li><a href="#fees">Fees</a></li><li><a href="#about">About</a></li></ul>
 <a class="btn" href="#contact">Contact</a>
 </div></nav>'''
 
-footer = f'''<footer><div class="wrap"><div><b>MyAfrica</b> · Fractional gaming &amp; payments leadership</div><div>{EMAIL} · {PHONE} · {BASED}</div></div></footer>'''
+footer = f'''<footer><div class="wrap"><div class="fl"><img src="img/logo-dark.svg" alt="MyAfrica" width="110" height="28"> Fractional gaming &amp; payments leadership</div><div>{EMAIL} · {PHONE} · {BASED}</div></div></footer>'''
 
 DESC = "Fractional gaming and payments leadership across Africa: licensing and market entry, fractional CEO, COO and CMO roles, affiliates and acquisition, lotteries and payments."
 html = f'''<!DOCTYPE html>
@@ -228,6 +228,8 @@ html = f'''<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#13213A">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">

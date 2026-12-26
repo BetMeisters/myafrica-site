@@ -147,3 +147,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#fff}
 .pt td+td{padding-left:10px}
 @media(max-width:620px){.pt td{font-size:14.5px}.pt td.r{font-size:15.5px}}
+.logo img{display:block;height:46px;width:auto}
+footer .fl{display:flex;align-items:center;gap:12px}
+footer .fl img{height:28px;width:auto}
+footer .wrap{align-items:center}
