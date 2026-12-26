@@ -246,6 +246,10 @@ html = f'''<!DOCTYPE html>
 {experience}
 {contact}
 {footer}
+<script>
+document.addEventListener('click',e=>{{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const id=a.getAttribute('href').slice(1);const t=id==='top'?null:document.getElementById(id);if(t)t.scrollIntoView({{behavior:'smooth'}});else window.scrollTo({{top:0,behavior:'smooth'}});}});
+if(location.hash){{const t=document.getElementById(location.hash.slice(1));history.replaceState(null,'',location.pathname);if(t)addEventListener('load',()=>t.scrollIntoView());}}
+</script>
 </body></html>
 '''
 open(os.path.join(HERE, "index.html"), "w").write(html)
