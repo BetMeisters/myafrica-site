@@ -175,3 +175,6 @@ footer .wrap{align-items:center}
 .offer h4{font-size:18px;font-weight:800}
 .offer .op{font-family:"Brico";font-weight:800;font-size:17px;color:var(--gold);margin:4px 0 6px}
 .offer p{font-size:15.5px;color:var(--navy2)}
+.bio{grid-template-columns:178px 1fr;gap:32px;align-items:start}
+.bio img{width:178px;height:178px;margin-top:5px;border-radius:6px}
+@media(max-width:620px){.bio{grid-template-columns:1fr}.bio img{width:140px;height:140px;margin-top:0}}
